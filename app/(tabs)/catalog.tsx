@@ -48,7 +48,6 @@ const FILTER_SERIES: Series[] = [
 ];
 
 const paramToString = (value?: string | string[]) => Array.isArray(value) ? value[0] : value;
-const isTruthyParam = (value?: string | string[]) => ['1', 'true'].includes((paramToString(value) ?? '').toLowerCase());
 
 const COLOR_FILTERS = [
   { key: 'black', label: 'Чорний', hex: '#111111', aliases: ['black', 'чорн'] },
@@ -124,18 +123,17 @@ export default function CatalogScreen() {
   const insets = useSafeAreaInsets();
   const { compareList } = useApp();
   const searchInputRef = useRef<TextInput>(null);
-  const params = useLocalSearchParams<{ q?: string | string[]; series?: string | string[]; category?: string | string[]; sale?: string | string[]; isNew?: string | string[]; sort?: SortOption | SortOption[] }>();
+  const params = useLocalSearchParams<{ q?: string; series?: string; category?: string; sale?: string; isNew?: string; sort?: SortOption }>();
   const qParam = paramToString(params.q);
   const seriesParam = paramToString(params.series);
   const categoryParam = paramToString(params.category);
-  const saleParam = paramToString(params.sale);
-  const isNewParam = paramToString(params.isNew);
-  const sortParam = paramToString(params.sort);
 
   const initialSeries = seriesParam && SERIES_CHIPS.includes(seriesParam as Series) ? (seriesParam as Series) : null;
   const initialCategory: CatalogCategoryKey = categoryParam === 'watch-accessories' ? 'watch-accessories' : 'all';
   const initialCategoryId = categoryParam && categoryParam !== 'watch-accessories' ? categoryParam : undefined;
-  const initialSort: SortOption = sortParam && Object.keys(SORT_LABELS).includes(sortParam) ? (sortParam as SortOption) : 'popular';
+  const showOnlySale = params.sale === '1';
+  const showOnlyNew = params.isNew === '1' || params.isNew === 'true';
+  const sort: SortOption = params.sort && Object.keys(SORT_LABELS).includes(params.sort) ? params.sort : 'popular';
 
   const [selectedCategory, setSelectedCategory] = useState<CatalogCategoryKey>(initialCategory);
   const [selectedSeries, setSelectedSeries] = useState<Series | null>(initialSeries);
@@ -144,10 +142,7 @@ export default function CatalogScreen() {
   const [minPriceInput, setMinPriceInput] = useState('');
   const [maxPriceInput, setMaxPriceInput] = useState('');
   const [priceRange, setPriceRange] = useState<{ min?: number; max?: number }>({});
-  const [showOnlySale, setShowOnlySale] = useState(isTruthyParam(saleParam));
-  const [showOnlyNew, setShowOnlyNew] = useState(isTruthyParam(isNewParam));
   const [searchQuery, setSearchQuery] = useState(qParam ?? '');
-  const [sort, setSort] = useState<SortOption>(initialSort);
 
   const [showAmoled, setShowAmoled] = useState(false);
   const [showSolar, setShowSolar] = useState(false);
@@ -169,22 +164,18 @@ export default function CatalogScreen() {
       setSelectedCategory('all');
       setSelectedSeries(null);
       setSelectedFilterSeries([]);
-      setShowOnlySale(false);
-      setShowOnlyNew(false);
+      router.setParams({ sale: undefined, isNew: undefined });
     } else if (tag.type === 'sale') {
-      setShowOnlySale(current => !current);
+      router.setParams({ sale: showOnlySale ? undefined : '1', isNew: undefined });
       setSelectedCategory('all');
       setSelectedSeries(null);
-      setShowOnlyNew(false);
     } else if (tag.type === 'series' && tag.series) {
-      setShowOnlySale(false);
-      setShowOnlyNew(false);
+      router.setParams({ sale: undefined, isNew: undefined });
       setSelectedCategory('watches');
       setSelectedSeries(current => current === tag.series ? null : tag.series!);
       setSelectedFilterSeries(current => current.includes(tag.series!) ? current.filter(series => series !== tag.series) : [...current, tag.series!]);
     } else if (tag.type === 'category' && tag.category) {
-      setShowOnlySale(false);
-      setShowOnlyNew(false);
+      router.setParams({ sale: undefined, isNew: undefined });
       setSelectedCategory(current => current === tag.category ? 'all' : tag.category!);
       setSelectedSeries(null);
     }
@@ -210,8 +201,7 @@ export default function CatalogScreen() {
     setShowAmoled(false);
     setShowSolar(false);
     setShowInStock(false);
-    setShowOnlySale(false);
-    setShowOnlyNew(false);
+    router.setParams({ sale: undefined, isNew: undefined, sort: undefined });
     setSelectedFacets({});
     setSelectedColors([]);
     setPriceRange({});
@@ -497,7 +487,7 @@ export default function CatalogScreen() {
               <Pressable
                 key={option}
                 onPress={() => {
-                  setSort(option);
+                  router.setParams({ sort: option === 'popular' ? undefined : option });
                   setShowSortMenu(false);
                 }}
                 style={[styles.sortMenuItem, { borderBottomColor: colors.border }]}

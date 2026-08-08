@@ -779,7 +779,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     marginTop: 10,
     marginBottom: 20,
-    zIndex: 1,
+    zIndex: 10,
+    elevation: 10,
   },
   detailsCartBtn: {
     flex: 1,
