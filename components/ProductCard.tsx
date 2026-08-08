@@ -302,13 +302,14 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginVertical: 6,
     padding: 8,
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'center',
     overflow: 'hidden',
   },
   productImage: {
     width: '100%',
     height: '100%',
+    alignSelf: 'flex-start',
   },
   infoContent: {
     marginTop: 8,

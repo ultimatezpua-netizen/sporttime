@@ -14,6 +14,7 @@ import {
 } from '@expo-google-fonts/inter';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
+import * as Font from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import * as Notifications from 'expo-notifications';
 import { useRouter } from 'expo-router';
@@ -22,7 +23,7 @@ import { SettingsProvider } from '@/context/SettingsContext';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 
 if (Platform.OS !== 'web') {
-  void SplashScreen.hideAsync();
+  void SplashScreen.preventAutoHideAsync();
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
       shouldShowAlert: true,
@@ -98,16 +99,36 @@ export default function RootLayout() {
     Inter_500Medium,
     Inter_600SemiBold,
     Inter_700Bold,
-    ...Ionicons.font,
-    ...Feather.font,
   });
+  const [iconFontsLoaded, setIconFontsLoaded] = useState(isWeb);
+  const [iconFontError, setIconFontError] = useState<Error | null>(null);
   const [showLaunchScreen, setShowLaunchScreen] = useState(!isWeb);
   const [launchProgress, setLaunchProgress] = useState(0);
-  const launchReady = Platform.OS === 'web' || fontsLoaded || Boolean(fontError);
+  const fontsReady = fontsLoaded && iconFontsLoaded;
+  const launchReady = Platform.OS === 'web' || fontsReady || Boolean(fontError) || Boolean(iconFontError);
 
   useEffect(() => {
+    if (isWeb) return;
+
+    let mounted = true;
+    void Font.loadAsync({
+      ...Ionicons.font,
+      ...Feather.font,
+    })
+      .then(() => {
+        if (mounted) setIconFontsLoaded(true);
+      })
+      .catch(error => {
+        if (mounted) setIconFontError(error instanceof Error ? error : new Error('Icon font loading failed'));
+      });
+
+    return () => { mounted = false; };
+  }, [isWeb]);
+
+  useEffect(() => {
+    if (!launchReady) return;
     void SplashScreen.hideAsync();
-  }, [fontsLoaded, fontError]);
+  }, [launchReady]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -128,7 +149,7 @@ export default function RootLayout() {
   // Web preview can keep the native font loader pending behind the proxied
   // Expo server. Render with the system fallback there; native platforms
   // still wait for the bundled Inter fonts before mounting.
-  if (Platform.OS !== 'web' && fontError) {
+  if (Platform.OS !== 'web' && (fontError || iconFontError)) {
     return (
       <View style={styles.fontErrorScreen}>
         <Text style={styles.fontErrorTitle}>Не вдалося завантажити шрифти</Text>
@@ -137,7 +158,7 @@ export default function RootLayout() {
     );
   }
 
-  if (!isWeb && !fontsLoaded) return null;
+  if (!isWeb && !fontsReady) return null;
 
   const appContent = (
     <AppProvider>
