@@ -29,6 +29,8 @@
     }
   ],
   "exclude": [
-    "lib"
+    "node_modules",
+    "static-build",
+    ".expo"
   ]
 }

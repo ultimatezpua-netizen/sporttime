@@ -1,10 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Refresh SPORTTIME catalog data from the official YML/XML export."""
 
 from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import sys
 import urllib.error
@@ -13,12 +14,23 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
-SOURCE_URL = (
-    "https://sporttimeua.com/content/export/"
-    "6d3280744fd6a9807e2a900104aba130.xml"
-)
+DEFAULT_SOURCE_URLS = [
+    "https://sporttimeua.com/content/export/6d3280744fd6a9807e2a900104aba130.xml",
+]
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
+
+
+def source_urls() -> list[str]:
+    explicit = os.environ.get("SPORTTIME_EXPORT_URL", "").strip()
+    if explicit:
+        return [explicit]
+
+    csv = os.environ.get("SPORTTIME_EXPORT_URLS", "").strip()
+    if csv:
+        return [item.strip() for item in csv.split(";") if item.strip()]
+
+    return DEFAULT_SOURCE_URLS
 
 
 def clean(value: str | None) -> str:
@@ -93,13 +105,26 @@ def infer_water_resistance(text: str) -> int:
 
 
 def main() -> None:
-    print(f"Downloading catalog: {SOURCE_URL}")
-    request = urllib.request.Request(
-        SOURCE_URL,
-        headers={"User-Agent": "SPORTTIME-UA catalog importer"},
-    )
-    with urllib.request.urlopen(request, timeout=120) as response:
-        xml_data = response.read()
+    urls = source_urls()
+    last_error: Exception | None = None
+    selected_source_url = urls[0]
+    for source_url in urls:
+        print(f"Downloading catalog: {source_url}")
+        request = urllib.request.Request(
+            source_url,
+            headers={"User-Agent": "SPORTTIME-UA catalog importer"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                xml_data = response.read()
+            selected_source_url = source_url
+            break
+        except Exception as exc:  # pragma: no cover - fallback path is exercised at runtime
+            last_error = exc
+            print(f"Catalog export failed for {source_url}: {exc}", file=sys.stderr)
+            continue
+    else:
+        raise RuntimeError(f"All catalog source URLs failed: {urls}") from last_error
 
     root = ET.fromstring(xml_data)
     shop = root.find("shop")
@@ -219,7 +244,7 @@ def main() -> None:
     (DATA_DIR / "catalog-meta.json").write_text(
         json.dumps(
             {
-                "source": SOURCE_URL,
+                "source": selected_source_url,
                 "feedDate": root.attrib.get("date", ""),
                 "importedAt": datetime.now(timezone.utc).isoformat(),
                 "productCount": len(output),

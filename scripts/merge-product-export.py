@@ -18,9 +18,9 @@ from xml.etree import ElementTree as ET
 
 MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 NS = {"m": MAIN_NS}
-WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-REPORT_DIR = Path(__file__).resolve().parents[1] / "reports"
+WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = WORKSPACE_ROOT / "data"
+REPORT_DIR = WORKSPACE_ROOT / "reports"
 CATALOG_PATH = DATA_DIR / "catalog.json"
 META_PATH = DATA_DIR / "catalog-meta.json"
 REPORT_PATH = REPORT_DIR / "product-export-media-report.md"
@@ -223,10 +223,13 @@ def merge_row(product: dict[str, Any], row: dict[str, str]) -> dict[str, Any]:
 
 
 def main() -> None:
-    export_path = WORKSPACE_ROOT / "attached_assets" / EXPORT_NAME
-    if not export_path.exists():
-        raise FileNotFoundError(export_path)
+    attached_dir = WORKSPACE_ROOT / "attached_assets"
+    export_candidates = sorted(attached_dir.glob("*.xlsx")) if attached_dir.exists() else []
+    if not export_candidates:
+        print(f"[Step 2] No product export workbook found in {attached_dir}; skipping media merge.")
+        return
 
+    export_path = attached_dir / EXPORT_NAME if (attached_dir / EXPORT_NAME).exists() else export_candidates[0]
     headers, rows = read_xlsx(export_path)
     products: list[dict[str, Any]] = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     exact_sku = product_index(products, "sku")

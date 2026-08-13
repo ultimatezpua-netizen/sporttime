@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Audit imported SPORTTIME catalog records and every product image URL."""
 
 from __future__ import annotations

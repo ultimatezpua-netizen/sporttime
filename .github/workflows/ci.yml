@@ -13,5 +13,6 @@ jobs:
           node-version: 20
           cache: 'pnpm'
       - run: pnpm install --no-frozen-lockfile
+      - run: pnpm run refresh-catalog
       - run: pnpm --filter @workspace/api-client-react build
       - run: pnpm exec tsc --noEmit

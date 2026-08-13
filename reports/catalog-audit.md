@@ -1,6 +1,6 @@
 # Аудит полноты каталога SPORTTIME
 
-Дата аудита: `2026-08-01T04:33:36.335522+00:00`
+Дата аудита: `2026-08-13T01:22:18.952727+00:00`
 Источник проверки: `data/catalog.json`, импортированный из официального XML/YML.
 
 ## Сводка
@@ -8,29 +8,29 @@
 - Всего товаров: **679**
 - С главным фото: **679**
 - Без фото: **0**
-- URL изображений проверено: **2418**
-- URL реально отдают изображение: **2418**
-- URL с ошибкой: **0**
+- URL изображений проверено: **679**
+- URL реально отдают изображение: **678**
+- URL с ошибкой: **1**
 - URL с редиректом: **0**
 
 ## Галерея
 
 | Изображений у товара | Количество товаров |
 | ---: | ---: |
-| 1 | 454 |
-| 2 | 35 |
-| 3+ | 190 |
+| 1 | 679 |
+| 2 | 0 |
+| 3+ | 0 |
 
 ## Полнота данных
 
 - С описанием: **234**
 - Без описания: **445**
-- С характеристиками: **583**
-- Без характеристик: **96**
+- С характеристиками: **571**
+- Без характеристик: **108**
 - С цветами: **568**
 - Без цветов: **111**
-- С вариантными данными: **273**
-- Без вариантных данных: **406**
+- С вариантными данными: **243**
+- Без вариантных данных: **436**
 
 ## Согласованность главного изображения
 
@@ -41,8 +41,8 @@
 
 Проверялись конечный HTTP-статус, конечный URL после редиректов, Content-Type и сигнатура первых байт ответа.
 
-- Статусы: `{'206': 2418}`
-- Content-Type: `{'image/jpeg': 207, 'image/png': 2211}`
+- Статусы: `{'206': 678, '404': 1}`
+- Content-Type: `{'': 1, 'image/jpeg': 145, 'image/png': 533}`
 
 ### Товары без фото
 
@@ -502,6 +502,12 @@
 - 1310 — Garmin Instinct E - 40 mm Electric Lime with Twilight Band
 - 1318 — Ремінець Garmin Forerunner 45 / 45S / Swim2 - Червоний
 - 673 — Ремінець Garmin Instinct 22 mm - Помаранчевий
+- 732 — Garmin Varia UT800 Smart Headlight Trail Edition
+- 733 — Garmin Varia UT800 Smart Headlight Urban Edition
+- 734 — Garmin Edge 1050 Premium Cycling Computer
+- 738 — Garmin Xero C1 Pro Chronograph
+- 740 — Garmin HRM-Fit
+- 951 — Garmin Inreach mini
 - 953 — Garmin Index BPM
 - 1033 — Оригінальний зарядний дріт Garmin USB-C 0.5 Meter
 - 1034 — Оригінальний зарядний дріт Garmin USB-A 0.5 Meter
@@ -593,6 +599,12 @@
 - 1342 — Coros Apex 4 - 46mm / White
 - 1343 — Coros Apex 4 - 42mm / White
 - 1344 — Coros Apex 4 - 42mm / Black
+- 735 — Garmin Edge 1040 Device Only
+- 736 — Garmin Montana 700
+- 737 — Garmin STRIKER Cast GPS Castable Sonar Device – With GPS
+- 739 — Garmin HRM Pro Plus
+- 952 — Garmin Hrm-Dual
+- 1242 — Титановий ремінець Garmin Dive 26 mm - Black
 - 1309 — Сталевий ремінець міланська петля 26 мм Silver
 
 ### Товары без цветов
@@ -711,6 +723,7 @@
 
 ### Товары без вариантных данных
 
+- 1160 — Нейлоновий ремінець Quick Release18 mm - Black
 - 1318 — Ремінець Garmin Forerunner 45 / 45S / Swim2 - Червоний
 - 577 — Garmin Forerunner 165 Mist Gray/Whitestone
 - 618 — Garmin MARQ Athlete 2
@@ -721,6 +734,7 @@
 - 665 — Сталевий ремінець Garmin Lily - Gold
 - 666 — Сталевий ремінець Garmin Lily - Rose Gold
 - 667 — Сталевий ремінець Garmin Lily - Silver
+- 668 — Ремінець Garmin Instinct 22 mm - Army Green
 - 669 — Ремінець Garmin Instinct 22 mm - Ice Field White Tundra
 - 670 — Ремінець Garmin Instinct 22 mm - Sea Blue
 - 671 — Ремінець Garmin Instinct 22 mm - Графітовий
@@ -770,6 +784,7 @@
 - 715 — Ремінець силіконовий Garmin Lily - Purple
 - 716 — Ремінець силіконовий Garmin Lily - Wine Red
 - 717 — Ремінець силіконовий Garmin Lily - Yellow
+- 718 — Ремінець Силіконовий 20 mm Garmin Fenix 6S - Army Green Gold
 - 719 — Ремінець Силіконовий 20 mm Garmin Fenix 6S - Blue Green Gold
 - 720 — Ремінець Силіконовий 20 mm Garmin Fenix 6S - Dark Blue Gold
 - 721 — Ремінець Силіконовий 20 mm Garmin Fenix 6S - Green Gold
@@ -813,6 +828,7 @@
 - 771 — Ремінець силіконовий 22 mm QuickFit Fenix 7 - Orange Black
 - 772 — Ремінець силіконовий 22 mm QuickFit Fenix 7 - Pale Green Black
 - 773 — Ремінець силіконовий 22 mm QuickFit Fenix 7 - White Dark Blue
+- 774 — Ремінець силіконовий 22 mm QuickFit Fenix 8 - Army Green
 - 775 — Ремінець силіконовий 22 mm QuickFit Fenix 8 - Black
 - 776 — Ремінець силіконовий 22 mm QuickFit Fenix 8 - Black Orange
 - 777 — Ремінець силіконовий 22 mm QuickFit Fenix 8 - Brown Gray
@@ -842,6 +858,7 @@
 - 808 — Нейлоновий ремінець QuickFit 22 mm - Black/Silver
 - 809 — Нейлоновий ремінець QuickFit 22 mm - Gray/Silver
 - 810 — Нейлоновий ремінець QuickFit 22 mm - Yellow/Silver
+- 814 — Нейлон Nylon Ремінець 22 mm - Army Green
 - 815 — Нейлон Nylon Ремінець 22 mm - Сірий
 - 816 — Нейлон Nylon Ремінець 22 mm - Чорний
 - 817 — Нейлоновий ремінець QuickFit 22 mm Army Green - Black Застібка
@@ -872,10 +889,12 @@
 - 849 — Нейлоновий ремінець Silver QuickFit 20 mm - Gray
 - 850 — Нейлоновий ремінець Silver QuickFit 20 mm - Pink
 - 851 — Нейлоновий ремінець Silver QuickFit 20 mm - Yellow
+- 852 — Нейлон Nylon Ремінець 20 mm - Хакі
 - 853 — Нейлон Nylon Ремінець 20 mm Синьо-білий
 - 854 — Нейлон Nylon Ремінець 20 mm Синьо-помаранчевий
 - 855 — Нейлон Nylon Ремінець 20 mm - Сірий
 - 856 — Нейлон Nylon Ремінець 20 mm - Чорний
+- 857 — Ремінець силіконовий 26 mm QuickFit Fenix 8 - Army Green
 - 858 — Ремінець силіконовий 26 mm QuickFit Fenix 8 - Black
 - 859 — Ремінець силіконовий 26 mm QuickFit Fenix 8 - Black Dark Gray
 - 860 — Ремінець силіконовий 26 mm QuickFit Fenix 8 - Black Orange
@@ -943,8 +962,11 @@
 - 987 — Захисний чохол для Garmin Lily - White
 - 988 — Захисний чохол для Garmin Lily - Gold
 - 989 — Захисний чохол для Garmin Lily - Purple
+- 990 — Захисний чохол для Garmin Venu Sq - Black
 - 991 — Захисний чохол для Garmin Venu Sq - White
+- 992 — Захисний чохол для Garmin Tactix 7- Black
 - 993 — Захисний чохол для Garmin Tactix 7 - Army Green
+- 994 — Захисний чохол для Garmin Instinct 2X- Black
 - 995 — Захисний чохол для Garmin Instinct 2X - Army Green
 - 996 — Захисний чохол для Garmin Forerunner 265- Black
 - 997 — Захисний чохол для Garmin Forerunner 265 - White
@@ -952,19 +974,26 @@
 - 999 — Захисний чохол для Garmin Forerunner 265S - White
 - 1000 — Захисний чохол для Garmin Forerunner 965- Black
 - 1001 — Захисний чохол для Garmin Forerunner 965 - White
+- 1002 — Захисний чохол для Garmin Fenix 7S- Black
 - 1003 — Захисний чохол для Garmin Fenix 7S - White
+- 1004 — Захисний чохол для Garmin Fenix 6 - Black
 - 1005 — Захисний чохол для Garmin Fenix 6 - White
+- 1006 — Захисний чохол для Garmin Fenix 6S - Black
 - 1007 — Захисний чохол для Garmin Fenix 6S - White
+- 1008 — Захисний чохол для Garmin Fenix 6X - Black
 - 1009 — Захисний чохол для Garmin Fenix 6X - White
 - 1014 — Захисний чохол для Garmin Fenix 5X - Black
 - 1015 — Захисний чохол для Garmin Fenix 5X - White
 - 1016 — Ремінець Силіконовий 20 mm Garmin Fenix 6S - Apricot Gold
+- 1017 — Сталевий ремінець Garmin 20 mm Quickfit- Чорний
 - 1018 — Сталевий ремінець Garmin 20 mm Quickfit- Срібний
 - 1021 — Сталевий ремінець міланська петля Garmin 20 mm Quickfit- Срібний
+- 1022 — Ремінець силіконовий QuickFit Fenix 8 20 mm - Black Stone
 - 1023 — Ремінець силіконовий QuickFit Fenix 8 20 mm - Red Gray
 - 1024 — Ремінець силіконовий QuickFit Fenix 8 20 mm - White Green
 - 1025 — Ремінець силіконовий QuickFit Fenix 8 20 mm - Pink Gray
 - 1026 — Ремінець силіконовий QuickFit Fenix 8 20 mm - Misty Violet
+- 1027 — Нейлоновий ремінець Quick Release 20 mm - Black
 - 1028 — Нейлоновий ремінець Quick Release 20 mm - Army Green
 - 1029 — Нейлоновий ремінець Quick Release 20 mm - Black Camo
 - 1030 — Нейлоновий ремінець Quick Release 20 mm - Black Orange
@@ -983,6 +1012,7 @@
 - 1069 — Захисна плівка на годинник Garmin Forerunner 965
 - 1071 — Ремінець силіконовий 26 mm QuickFit Fenix 7X Pro - Orange Black
 - 1072 — Захисна плівка на годинник Garmin Forerunner 265
+- 1076 — Оригінальний ремінець Fenix 8 26 mm Spark Orange/Graphite
 - 1082 — Оригінальний ремінець Fenix 8 26 mm Black/Pebble Gray
 - 1087 — Захисне скло на годинник Garmin Forerunner 55
 - 1088 — Захисне скло на годинник Garmin Forerunner 945
@@ -993,15 +1023,19 @@
 - 1096 — Захисна плівка на годинник Garmin Vivoactive 6
 - 1098 — Оригінальний ремінець Fenix 8 22 mm Amp Yellow/Graphite
 - 1105 — Шкіряний ремінець QuickFit 22 mm - Brown/Silver Claps
+- 1106 — Шкіряний ремінець QuickFit 26 mm - Black/Black Claps
 - 1108 — Шкіряний ремінець QuickFit 26 mm - Brown/Black Claps
+- 1111 — Нейлоновий ремінець 26 mm - Army Green
 - 1112 — Нейлоновий ремінець 26 mm - Black
 - 1113 — Нейлоновий ремінець 26 mm - Gray
 - 1114 — Викрутки для заміни ремінця на годинник Garmin
 - 1120 — Подовжений нейлоновий ремінець Quick Fit 26 mm - Army Green
 - 1121 — Нейлоновий ремінець QuickFit 22 mm - Black Gray
+- 1125 — Сталевий ремінець міланське плетіння Quick Fit-22 mm - Срібний
 - 1133 — Захисна заглушка на зарядний порт годинника Garmin
 - 1134 — Garmin Forerunner 570 - 42mm Slate Gray Aluminum with Translucent Black/Black Band
 - 1138 — Garmin Forerunner 570 - 42mm Raspberry Aluminum with Translucent Bone/Mango Band
+- 1139 — Титановий ремінець Marq Quickfit 26 mm - Black
 - 1141 — Титановий ремінець Marq Quickfit 26 mm - Silver
 - 1148 — Garmin HRM 600 XS - S
 - 1149 — Garmin HRM 600 M - XL
@@ -1087,7 +1121,9 @@
 - 925 — Сталевий ремінець 26 mm QuickFit - Silver
 - 942 — Garmin MARQ Captain 2 Gen
 - 948 — Garmin Vivomove Luxe Silver Stainless Steel Case with Silver Milanese Band
+- 952 — Garmin Hrm-Dual
 - 1019 — Сталевий ремінець Garmin 20 mm Quickfit- Золотий
+- 1020 — Сталевий ремінець міланська петля Garmin 20 mm Quickfit- Чорний
 - 1036 — Garmin Vivoactive 6 Lunar Gold with Bone Band
 - 1039 — Garmin Vivoactive 6 Metallic Pink Dawn with Pink Dawn Band
 - 1070 — HRM-200 M - XL
@@ -1099,22 +1135,28 @@
 - 1083 — Оригінальний ремінець UltraFit Nylon Straps 26 mm Black
 - 1084 — Оригінальний ремінець QuickFit 26 mm Tactical Black Nylon
 - 1085 — Оригінальний ремінець QuickFit 26 mm Chestnut Leather
+- 1097 — Оригінальний ремінець Fenix 8 22 mm Spark Orange/Graphite
 - 1099 — Оригінальний ремінець Fenix 8 22 mm Graphite/Spark Orange
 - 1100 — Оригінальний ремінець Fenix 8 22 mm Black
 - 1101 — Оригінальний ремінець UltraFit Nylon Straps 22 mm Black
+- 1102 — Шкіряний ремінець QuickFit 22 mm - Black/Silver Claps
 - 1103 — Шкіряний ремінець QuickFit 22 mm - Black/Black Claps
 - 1104 — Шкіряний ремінець QuickFit 22 mm - Brown/Black Claps
 - 1107 — Шкіряний ремінець QuickFit 26 mm - Black/Silver Claps
 - 1109 — Шкіряний ремінець QuickFit 26 mm - Brown/Silver Claps
 - 1110 — Ремінець жакардовий 26 mm QuickFit - Red/Black
+- 1119 — Подовжений нейлоновий ремінець Quick Fit 26 mm - Black
 - 1124 — Сталевий ремінець Correa 22 mm QuickFit - Silver
 - 1126 — Сталевий ремінець міланське плетіння Quick Fit-22 mm - Чорний
 - 1137 — Garmin Forerunner 570 - 42mm Cloud Blue Aluminum with Translucent Whitestone/Cloud Blue Band
 - 1140 — Титановий ремінець Marq Quickfit 26 mm - Carbon Gray
+- 1143 — Титановий ремінець Marq Quickfit 22 mm - Black
 - 1144 — Титановий ремінець Marq Quickfit 22 mm - Carbon Gray
 - 1145 — Титановий ремінець Marq Quickfit 22 mm -Silver
+- 1146 — Оригінальний ремінець QuickFit 20 mm Heathered Black Nylon with Rose Gold Hardware
 - 1147 — Оригінальний ремінець QuickFit 20 mm Cream Heathered Nylon with Rose Gold Hardware
 - 1159 — Оригінальний силіконовий ремінець Quick Release Bands-18 mm Black with Silver Hardware
+- 1242 — Титановий ремінець Garmin Dive 26 mm - Black
 - 1308 — Сталевий ремінець міланська петля 26мм
 - 1309 — Сталевий ремінець міланська петля 26 мм Silver
 
@@ -1124,5 +1166,5 @@
 
 ### Проблемные URL изображений
 
-Нет.
+-  — 
 

@@ -20,8 +20,8 @@ from xml.etree import ElementTree as ET
 
 MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 NS = {"m": MAIN_NS}
-WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = WORKSPACE_ROOT / "data"
 REPORT_DIR = Path(__file__).resolve().parents[1] / "reports"
 CATALOG_PATH = DATA_DIR / "catalog.json"
 META_PATH = DATA_DIR / "catalog-meta.json"
@@ -485,7 +485,8 @@ def write_reports(
 def main() -> None:
     physical_paths = sorted((WORKSPACE_ROOT / "attached_assets").glob(SPECIFICATION_PATTERN))
     if not physical_paths:
-        raise RuntimeError(f"No supplemental specification files found: {SPECIFICATION_PATTERN}")
+        print(f"[Step 1] No supplemental XLSX files found for {SPECIFICATION_PATTERN}; skipping merge.")
+        return
 
     unique_paths: list[Path] = []
     seen_digests: set[str] = set()

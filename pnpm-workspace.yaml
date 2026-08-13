@@ -3,6 +3,9 @@ packages:
   - 'packages/*'
   - 'lib/*'
 
+allowBuilds:
+  better-sqlite3: true
+
 catalog:
   "@tanstack/react-query": "^5.59.0"
   "react": "19.1.0"

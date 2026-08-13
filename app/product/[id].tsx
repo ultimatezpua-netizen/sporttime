@@ -16,7 +16,8 @@ import { useTheme } from '@/hooks/useTheme';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
-import { getProductById, formatPrice, ProductFeatureBlock, ProductRichSection } from '@/data/products';
+import { Product, formatPrice, ProductFeatureBlock, ProductRichSection } from '@/data/products';
+import { getFullProductById } from '@/services/productRepository';
 import { useApp } from '@/context/AppContext';
 import { ProductImage } from '@/components/ProductImage';
 import { FONTS } from '@/constants/typography';
@@ -116,7 +117,37 @@ export default function ProductDetailScreen() {
   const router = useRouter();
   const { addToCart, toggleFavorite, isFavorite, isInCart, cartCount, toggleCompare, isInCompare } = useApp();
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
-  const product = getProductById(id ?? '');
+  const [product, setProduct] = useState<Product | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadProduct() {
+      const productId = Array.isArray(id) ? id[0] : id;
+
+      if (!productId) {
+        if (isMounted) {
+          setProduct(null);
+          setIsLoading(false);
+        }
+        return;
+      }
+
+      setIsLoading(true);
+      const data = await getFullProductById(productId);
+
+      if (isMounted) {
+        setProduct(data);
+        setIsLoading(false);
+      }
+    }
+
+    void loadProduct();
+    return () => {
+      isMounted = false;
+    };
+  }, [id]);
 
   const [selectedColor, setSelectedColor] = useState(0);
   const [selectedSize, setSelectedSize] = useState(0);
@@ -187,6 +218,14 @@ export default function ProductDetailScreen() {
 
   const topPad = Platform.OS === 'web' ? 12 : insets.top;
   const bottomPad = Platform.OS === 'web' ? 88 : insets.bottom + 74;
+
+  if (isLoading) {
+    return (
+      <View style={[styles.container, { backgroundColor: colors.background, justifyContent: 'center', alignItems: 'center' }]}>
+        <Text style={{ color: colors.foreground }}>Завантаження детальних характеристик з SQLite...</Text>
+      </View>
+    );
+  }
 
   if (!product) {
     return (

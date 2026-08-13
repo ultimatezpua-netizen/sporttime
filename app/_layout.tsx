@@ -21,6 +21,7 @@ import { useRouter } from 'expo-router';
 import { AppProvider } from '@/context/AppContext';
 import { SettingsProvider } from '@/context/SettingsContext';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
+import { initializeDatabase } from '@/services/db';
 
 if (Platform.OS !== 'web') {
   void SplashScreen.preventAutoHideAsync();
@@ -94,6 +95,7 @@ function RootLayoutNav() {
 export default function RootLayout() {
   const isWeb = Platform.OS === 'web';
   usePushNotifications();
+
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -102,10 +104,29 @@ export default function RootLayout() {
   });
   const [iconFontsLoaded, setIconFontsLoaded] = useState(isWeb);
   const [iconFontError, setIconFontError] = useState<Error | null>(null);
+  const [dbReady, setDbReady] = useState(isWeb);
   const [showLaunchScreen, setShowLaunchScreen] = useState(!isWeb);
   const [launchProgress, setLaunchProgress] = useState(0);
   const fontsReady = fontsLoaded && iconFontsLoaded;
-  const launchReady = Platform.OS === 'web' || fontsReady || Boolean(fontError) || Boolean(iconFontError);
+  const launchReady = Platform.OS === 'web' || (fontsReady && dbReady) || Boolean(fontError) || Boolean(iconFontError);
+
+  useEffect(() => {
+    if (isWeb) return;
+
+    async function prepareStorage() {
+      try {
+        console.log('Ініціалізація сховища товарних матриць SQLite...');
+        await initializeDatabase();
+        setDbReady(true);
+        console.log('✓ Сховище SQLite успішно підготовлено до роботи.');
+      } catch (error) {
+        console.error('❌ Помилка розгортання міграцій бази даних:', error);
+        setDbReady(true);
+      }
+    }
+
+    void prepareStorage();
+  }, [isWeb]);
 
   useEffect(() => {
     if (isWeb) return;

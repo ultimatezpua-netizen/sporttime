@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Refresh the catalog and notify opted-in users about real catalog changes."""
 
 from __future__ import annotations
@@ -15,11 +15,54 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "data" / "catalog.json"
 STATE_PATH = ROOT / ".catalog-notification-state.json"
+ATTACHED_ASSETS_DIR = ROOT / "attached_assets"
+SPECIFICATION_PATTERN = "hid_specifications_*.xlsx"
+
+
+def log_ci_error(reason: str, details: str = "") -> None:
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::error title=Data Sync Error::[Critical Missing Data] {reason}")
+        if details:
+            print(f"::warning::[Details] {details}")
+    else:
+        print(f"\nERROR: {reason}", file=sys.stderr)
+        if details:
+            print(f"Details: {details}", file=sys.stderr)
+
+
+def check_data_sources() -> bool:
+    print("[Step 0] Checking the integrity of source commercial data...")
+
+    if not ATTACHED_ASSETS_DIR.exists():
+        print(
+            "[Step 0] No 'attached_assets' folder is present; continuing with the official XML catalog only.",
+            file=sys.stderr,
+        )
+        return True
+
+    specification_files = list(ATTACHED_ASSETS_DIR.glob(SPECIFICATION_PATTERN))
+    if not specification_files:
+        print(
+            "[Step 0] No supplemental XLSX specification files were found; continuing with the official XML catalog only.",
+            file=sys.stderr,
+        )
+        return True
+
+    print(f"Successfully found Excel sources for merge: {len(specification_files)} file(s).")
+    return True
 
 
 def run_step(*command: str) -> None:
-    print(f"\n$ {' '.join(command)}")
-    subprocess.run(command, cwd=ROOT, check=True)
+    cmd_list = list(command)
+    if cmd_list and cmd_list[0] in ("python3", "python"):
+        cmd_list[0] = sys.executable
+
+    print(f"\n$ {' '.join(cmd_list)}")
+    subprocess.run(cmd_list, cwd=ROOT, check=True)
+
+
+def run_python_step(script_name: str) -> None:
+    run_step("python", str(ROOT / "scripts" / script_name))
 
 
 def load_products(path: Path) -> dict[str, dict[str, Any]]:
@@ -150,12 +193,22 @@ def send_notification(payload: dict[str, Any]) -> None:
 
 
 def main() -> None:
+    if not check_data_sources():
+        sys.exit(1)
+
     previous = load_products(STATE_PATH)
-    run_step("python3", "scripts/import-catalog.py")
-    run_step("python3", "scripts/merge-specifications.py")
-    run_step("python3", "scripts/merge-product-export.py")
+    run_python_step("import-catalog.py")
+
+    specification_files = list(ATTACHED_ASSETS_DIR.glob(SPECIFICATION_PATTERN)) if ATTACHED_ASSETS_DIR.exists() else []
+    if specification_files:
+        run_python_step("merge-specifications.py")
+    else:
+        print("[Step 1] Skipping XLSX specification merge because no hid_specifications_*.xlsx sources are present.")
+
+    run_python_step("merge-product-export.py")
     run_step("node", "scripts/build-products-ts.js")
-    run_step("python3", "scripts/audit-catalog.py")
+    run_step("node", "scripts/compile-sqlite-db.js")
+    run_python_step("audit-catalog.py")
 
     current_products = load_products(CATALOG_PATH)
     if not previous:

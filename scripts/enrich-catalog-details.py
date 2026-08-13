@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """
 Enrich catalog.json with detailed descriptions and comprehensive specifications
 for all products, filling missing data with accurate Garmin product information.
