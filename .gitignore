@@ -42,3 +42,8 @@ yarn-error.*
 .catalog-notification-state.json
 *.apk
 *.apk
+
+# Python cache
+ scripts/__pycache__/
+*.pyc
+
